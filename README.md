@@ -79,7 +79,7 @@ This starter is designed to be flexible so you can adapt it to your specific age
 ```ts
 export const APP_CONFIG_DEFAULTS = {
   companyName: 'LiveKit',
-  pageTitle: 'LiveKit Voice Agent',
+  pageTitle: 'Voice Agent',
   pageDescription: 'A voice agent built with LiveKit',
   supportsChatInput: true,
   supportsVideoInput: true,

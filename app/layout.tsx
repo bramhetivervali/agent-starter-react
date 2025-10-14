@@ -63,6 +63,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
       <head>
         {styles && <style>{styles}</style>}
         <title>{pageTitle}</title>
+          <link rel="icon" href="agent-starter-react/app/favicon.ico" sizes="16x16" />
         <meta name="description" content={pageDescription} />
         <ApplyThemeScript />
       </head>
