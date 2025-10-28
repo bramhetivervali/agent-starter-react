@@ -21,8 +21,8 @@
   //     if (!API_KEY) throw new Error('LIVEKIT_API_KEY is not defined');
   //     if (!API_SECRET) throw new Error('LIVEKIT_API_SECRET is not defined');
 
-  //     const agentName = 'assistant';
-  //     const roomName =  'room_31';
+  //     const agentName = 'neha-assistant';
+  //     const roomName =  'Room_1_Last';
 
   // const participantName = 'user';
   // const participantIdentity = `voice_assistant_user_${Math.floor(Math.random()*10_000)}`;
@@ -152,7 +152,9 @@
 import { NextResponse } from 'next/server';
 import { AccessToken, type AccessTokenOptions, type VideoGrant } from 'livekit-server-sdk';
 import { RoomConfiguration } from '@livekit/protocol';
-
+// import { setCurrentRoomName } from './global';
+import fs from 'fs';
+import path from 'path';
 const API_KEY = process.env.LIVEKIT_API_KEY;
 const API_SECRET = process.env.LIVEKIT_API_SECRET;
 const LIVEKIT_URL = process.env.LIVEKIT_URL;
@@ -200,6 +202,7 @@ async function waitForAgentRoom(delayMs = 1000) {
   }
 }
 
+
 export async function POST(req: Request) {
   try {
     if (!LIVEKIT_URL) throw new Error('LIVEKIT_URL is not defined');
@@ -211,7 +214,6 @@ export async function POST(req: Request) {
 
     const agentName = connection_data.agent_name;
     const roomName = connection_data.room_name;
-
     console.log(`Agent: ${agentName}, Room: ${roomName}`);
     console.log(`Generating token for agent: ${agentName}, room: ${roomName}`);
 
@@ -223,6 +225,10 @@ export async function POST(req: Request) {
       roomName,
       agentName
     );
+      // ------------------ Save token to txt file ------------------
+   const filePath = path.join(process.cwd(), 'public', 'participant_token.txt');
+fs.writeFileSync(filePath, roomName, { encoding: 'utf-8' });
+    console.log(`✅ Participant token saved to ${filePath}`);
 
        const data: ConnectionDetails = {
       serverUrl: LIVEKIT_URL,
@@ -260,6 +266,6 @@ function createParticipantToken(
   if (agentName) {
     at.roomConfig = new RoomConfiguration({ agents: [{ agentName }] });
   }
-
+ 
   return at.toJwt();
 }
